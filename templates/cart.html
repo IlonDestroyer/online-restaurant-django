@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Ваша корзина</h1>
+
+{% if items %}
+    <div class="row">
+        <div class="col-md-8">
+            {% for cart_item in items %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        {% if cart_item.item.image %}
+                            <img src="{{ cart_item.item.image.url }}" width="90" height="70" style="object-fit: cover;" class="me-3 rounded">
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <h5>{{ cart_item.item.name }}</h5>
+                            <p class="text-muted">{{ cart_item.item.price }} ₸ × {{ cart_item.quantity }}</p>
+                        </div>
+                        <h5 class="text-end">{{ cart_item.subtotal }} ₸</h5>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Итого: <strong>{{ total }} ₸</strong></h4>
+                    
+                    <form method="post" action="{% url 'create_order' %}">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Адрес доставки</label>
+                            <textarea name="address" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Телефон</label>
+                            <input type="text" name="phone" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Способ оплаты</label>
+                            <select name="payment_method" class="form-select" required>
+                                <option value="cash">Наличными при доставке</option>
+                                <option value="card">Картой при доставке</option>
+                                <option value="online">Онлайн-оплата картой</option>
+                            </select>
+                        </div>
+
+                        <!-- Поле карты всегда видно, но с пояснением -->
+                        <div class="mb-3">
+                            <label class="form-label">Номер карты <small class="text-muted">(заполняется при онлайн-оплате)</small></label>
+                            <input type="text" name="card_number" class="form-control" placeholder="4111 1111 1111 1111">
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 btn-lg mt-3">Оформить заказ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">Корзина пуста</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+
+<div class="position-fixed bottom-0 end-0 m-3" style="z-index: 1050;">
+    <button id="chatToggle" class="btn btn-success rounded-circle shadow-lg d-flex align-items-center justify-content-center" 
+            style="width: 70px; height: 70px; font-size: 1.8rem;">
+        🤖
+    </button>
+</div>
+
+<!-- Окно чата -->
+<div id="chatWindow" class="position-fixed bottom-0 end-0 m-3 bg-white rounded-4 shadow-xl overflow-hidden" 
+     style="width: 380px; height: 550px; display: none; z-index: 1060; flex-direction: column;">
+    
+    <!-- Заголовок -->
+    <div class="p-3 d-flex align-items-center" style="background: linear-gradient(135deg, #2889a7, #34d399);">
+        <div class="me-3 fs-3">🤖</div>
+        <div class="flex-grow-1">
+            <h6 class="text-white mb-0">Помощник ресторана</h6>
+            <small class="text-white-50">Онлайн • Ответит за секунду</small>
+        </div>
+        <button id="chatClose" class="btn-close btn-close-white"></button>
+    </div>
+
+    <!-- Сообщения -->
+    <div id="chatMessages" class="flex-grow-1 p-3 overflow-auto" style="background: #827f7f;">
+    </div>
+
+    <!-- Поле ввода -->
+    <div class="p-3 border-top bg-white">
+        <div class="input-group">
+            <input type="text" id="chatInput" class="form-control" placeholder="Напишите сообщение...">
+            <button id="chatSend" class="btn btn-success">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>

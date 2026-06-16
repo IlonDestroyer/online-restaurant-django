@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron text-center py-5 bg-light rounded-3">
+    <h1 class="display-4">Добро пожаловать в наш ресторан!</h1>
+    <p class="lead">Быстрая доставка вкусной еды 🔥</p>
+    <a href="{% url 'menu_list' %}" class="btn btn-primary btn-lg">Посмотреть меню</a>
+</div>
+
+<h2 class="mt-5 mb-4">Популярные блюда</h2>
+<div class="row">
+    {% for item in featured_items %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+            {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span class="text-white">Нет фото</span>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text">{{ item.description|truncatewords:15 }}</p>
+                <p class="fw-bold">{{ item.price }} ₸</p>
+                <a href="{% url 'add_to_cart' item.id %}" class="btn btn-success">В корзину</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
